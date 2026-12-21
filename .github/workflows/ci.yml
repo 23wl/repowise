@@ -109,7 +109,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -247,7 +247,7 @@ jobs:
 
       - name: Install uv
         continue-on-error: true
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -461,7 +461,7 @@ jobs:
 
       - name: Install uv
         continue-on-error: true
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -730,7 +730,7 @@ jobs:
 
       - name: Install uv
         if: steps.coverage-data.outcome == 'success'
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: false
@@ -827,7 +827,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -881,7 +881,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -917,7 +917,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -1022,7 +1022,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -1119,7 +1119,7 @@ jobs:
 
       - name: Install uv
         if: steps.changed.outputs.mcp == 'true'
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -1151,7 +1151,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
@@ -1328,7 +1328,7 @@ jobs:
 
       - name: Install uv
         if: steps.changed.outputs.emitter == 'true'
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.13.9"
           enable-cache: true
