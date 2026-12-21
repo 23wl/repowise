@@ -84,6 +84,71 @@ replace github.com/internal/lib => ./internal/lib
     assert records == []
 
 
+def test_go_keeps_requirements_with_trailing_comments(tmp_path):
+    p = _write(
+        tmp_path,
+        "go.mod",
+        """
+module example
+
+require (
+    github.com/a/one v1.0.0
+    github.com/a/two v1.2.3 // pinned: v1.3 breaks the parser
+    github.com/a/three v1.0.0 // indirect
+    github.com/a/four v1.5.0 // indirect; some note
+)
+
+require github.com/a/five v1.6.0 // pinned (breaking change)
+require github.com/a/six v1.7.0// no space before the slash
+""",
+    )
+    by_name = {r.name: r for r in go.parse(p, tmp_path)}
+    assert by_name["github.com/a/two"].version == "v1.2.3"
+    assert by_name["github.com/a/three"].is_dev_dep is True
+    assert by_name["github.com/a/four"].is_dev_dep is True
+    assert by_name["github.com/a/five"].version == "v1.6.0"
+    assert by_name["github.com/a/six"].version == "v1.7.0"
+
+
+def test_fsproj_and_vbproj_packages_are_inventoried(tmp_path):
+    _write(
+        tmp_path,
+        "Directory.Packages.props",
+        """<?xml version="1.0"?>
+<Project>
+  <PropertyGroup><ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally></PropertyGroup>
+  <ItemGroup><PackageVersion Include="Serilog" Version="4.0.0" /></ItemGroup>
+</Project>
+""",
+    )
+    _write(
+        tmp_path,
+        "src/Lib/Lib.fsproj",
+        """<?xml version="1.0"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><PackageReference Include="Dapper" Version="2.1.35" /></ItemGroup>
+</Project>
+""",
+    )
+    _write(
+        tmp_path,
+        "src/Vb/Vb.vbproj",
+        """<?xml version="1.0"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup><PackageReference Include="Serilog" /></ItemGroup>
+</Project>
+""",
+    )
+    records = [
+        r for r in extract_external_systems(tmp_path) if r.ecosystem == "nuget"
+    ]
+    by_name = {r.name: r for r in records}
+    assert by_name["Dapper"].version == "2.1.35"
+    assert by_name["Serilog"].version == "4.0.0"
+    assert is_manifest_path(Path("src/Lib/Lib.fsproj"))
+    assert is_manifest_path(Path("src/Vb/Vb.vbproj"))
+
+
 def test_nuget_parses_package_references(tmp_path):
     p = _write(
         tmp_path,
